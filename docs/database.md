@@ -33,7 +33,7 @@ def get_connection():
 
 def init_db():
     with get_connection() as conn:
-        # Tabela pentru istoricul complet al alertelor detectate
+        # full alert history table
         conn.execute("""
             CREATE TABLE IF NOT EXISTS alerts (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -49,7 +49,7 @@ def init_db():
             )
         """)
 
-        # Tabela pentru IP-urile blocate activ sau expirate
+        # blocked ips table
         conn.execute("""
             CREATE TABLE IF NOT EXISTS blocked_ips (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -64,7 +64,7 @@ def init_db():
             )
         """)
 
-        # Tabela pentru adrese protejate (Whitelist)
+        # Whitelist table
         conn.execute("""
             CREATE TABLE IF NOT EXISTS whitelist (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -74,7 +74,7 @@ def init_db():
             )
         """)
 
-        # Inseram IP-urile predefinite din config.py
+        # Insert predefined IPs from config
         for ip in config.DEFAULT_WHITELIST:
             conn.execute(
                 "INSERT OR IGNORE INTO whitelist (ip, note, added_at) VALUES (?, ?, ?)",
